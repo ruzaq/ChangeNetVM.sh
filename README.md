@@ -41,7 +41,7 @@ bindsym $mod+c exec /usr/local/bin/ChangeNetVM.sh
 
 4. Select the desired NetVM from the dialog presented by zenity.
 
-5. The script will change the NetVM for the detected AppVM and notify you of the success or any errors.
+5. The script will change the NetVM for the detected AppVM and notify you of the success (with a network cable icon, if your icon theme has one) or any errors.
 
 # Important Notes
 Ensure that the Qubes VMs are properly configured with NetVMs.

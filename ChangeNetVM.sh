@@ -1,6 +1,14 @@
 #!/bin/bash
 # ChangeNetVM.sh
 
+# Network icon on the notifications about a NetVM change, so the change is
+# recognisable without reading. The cable icon comes from AdwaitaLegacy. When
+# the file is missing (other icon set, moved by an update), fall back to the
+# icon name and let the notification daemon pick from the current theme.
+# Error notifications get no icon on purpose: nothing was changed.
+NET_ICON=/usr/share/icons/AdwaitaLegacy/48x48/legacy/network-wired.png
+[ -f "${NET_ICON}" ] || NET_ICON=network-wired
+
 # Check if notify-send and zenity are available
 if ! command -v notify-send &> /dev/null || ! command -v zenity &> /dev/null; then
     echo "Error: notify-send and zenity are required. Please install them to use notifications and dialogs." >&2
@@ -74,7 +82,7 @@ if [ "${NEW_NETVM}" = "(none)" ]; then
     NEW_NETVM=""
 elif [ "${NETVM_STATE[${NEW_NETVM}]}" = "Halted" ]; then
     # A running AppVM can't be attached to a halted NetVM
-    notify-send "Info" "Starting ${NEW_NETVM}..."
+    notify-send -i "${NET_ICON}" "Info" "Starting ${NEW_NETVM}..."
     if ! ERROR=$(qvm-start "${NEW_NETVM}" 2>&1); then
         notify-send "Error" "Failed to start ${NEW_NETVM}: ${ERROR}"
         exit 1
@@ -88,4 +96,4 @@ if ! ERROR=$(qvm-prefs "${APPVM}" netvm "${NEW_NETVM}" 2>&1); then
 fi
 
 # Notify about the change
-notify-send "Success" "NetVM for ${APPVM} changed to ${NEW_NETVM:-none}"
+notify-send -i "${NET_ICON}" "Success" "NetVM for ${APPVM} changed to ${NEW_NETVM:-none}"
